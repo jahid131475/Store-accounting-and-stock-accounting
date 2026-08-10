@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Stok</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="slient.html">Buyers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sale.html">Sales</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Purchase.html">stok report</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="month.html">monthly report</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    
+
+    <!-- Welcome Section -->
+    <section class="py-4">
+        <div class="container">
+            <div class="card border-0 shadow-lg rounded-4 text-white"
+                style="background: linear-gradient(135deg,#0d6efd,#6610f2);">
+                <div class="card-body p-5">
+                    <h2 class="fw-bold">📊 Stock Management Dashboard</h2>
+                    <p class="mb-0">Welcome Back, Admin 👋</p>
+                    <small>Manage your shop, products and sales easily.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Statistics Cards -->
+    <section class="pb-5">
+        <div class="container">
+    
+            <div class="row g-4">
+    
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stat-card card-sales p-4">
+                        <h3>৳ 85,000</h3>
+                        <p>Total Sales</p>
+                    </div>
+                </div>
+    
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stat-card card-income p-4">
+                        <h3>৳ 62,000</h3>
+                        <p>Total Income</p>
+                    </div>
+                </div>
+    
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stat-card card-remaining p-4">
+                        <h3>৳ 23,000</h3>
+                        <p>Remaining</p>
+                    </div>
+                </div>
+    
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stat-card card-shopkeepers p-4">
+                        <h3>45</h3>
+                        <p>Buyers</p>
+                    </div>
+                </div>
+    
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stat-card card-stock p-4">
+                        <h3>520</h3>
+                        <p>Total Stock</p>
+                    </div>
+                </div>
+    
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stat-card bg-warning text-dark p-4">
+                        <h3>120</h3>
+                        <p>Today's Sales</p>
+                    </div>
+                </div>
+    
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stat-card bg-danger p-4">
+                        <h3>৳ 15,000</h3>
+                        <p>Total Expense</p>
+                    </div>
+                </div>
+    
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stat-card bg-success p-4">
+                        <h3>৳ 47,000</h3>
+                        <p>Net Profit</p>
+                    </div>
+                </div>
+    
+            </div>
+    
+        </div>
+    </section>
+    
+    <!-- Quick Actions -->
+    <section class="pb-5">
+        <div class="container">
+            <div class="row g-4">
+    
+                <div class="col-md-3">
+                    <button class="btn btn-primary w-100 py-3">
+                        ➕ Add Product
+                    </button>
+                </div>
+    
+                <div class="col-md-3">
+                    <button class="btn btn-success w-100 py-3">
+                        🛒 New Sale
+                    </button>
+                </div>
+    
+                <div class="col-md-3">
+                    <button class="btn btn-warning w-100 py-3">
+                        👤 Add Buyer
+                    </button>
+                </div>
+    
+                <div class="col-md-3">
+                    <button class="btn btn-dark w-100 py-3">
+                        📄 Stock Report
+                    </button>
+                </div>
+    
+            </div>
+        </div>
+    </section>
+    
+    <!-- Recent Sales + Low Stock -->
+    <section class="pb-5">
+        <div class="container">
+    
+            <div class="row">
+    
+                <!-- Recent Sales -->
+                <div class="col-lg-8 mb-4">
+    
+                    <div class="card shadow-sm rounded-4">
+                        <div class="card-header fw-bold">
+                            Recent Sales
+                        </div>
+    
+                        <div class="table-responsive">
+    
+                            <table class="table table-hover mb-0">
+    
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Buyer</th>
+                                        <th>Product</th>
+                                        <th>Qty</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+    
+                                <tbody>
+    
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Rahim Store</td>
+                                        <td>Rice</td>
+                                        <td>10</td>
+                                        <td>৳ 5000</td>
+                                    </tr>
+    
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Karim Store</td>
+                                        <td>Oil</td>
+                                        <td>15</td>
+                                        <td>৳ 3500</td>
+                                    </tr>
+    
+                                </tbody>
+    
+                            </table>
+    
+                        </div>
+    
+                    </div>
+    
+                </div>
+    
+                <!-- Low Stock -->
+    
+                <div class="col-lg-4">
+    
+                    <div class="card shadow-sm rounded-4">
+    
+                        <div class="card-header bg-danger text-white fw-bold">
+                            Low Stock Alert
+                        </div>
+    
+                        <ul class="list-group list-group-flush">
+    
+                            <li class="list-group-item d-flex justify-content-between">
+                                Sugar
+                                <span class="badge bg-danger">5</span>
+                            </li>
+    
+                            <li class="list-group-item d-flex justify-content-between">
+                                Salt
+                                <span class="badge bg-warning">8</span>
+                            </li>
+    
+                            <li class="list-group-item d-flex justify-content-between">
+                                Soap
+                                <span class="badge bg-danger">3</span>
+                            </li>
+    
+                        </ul>
+    
+                    </div>
+    
+                </div>
+    
+            </div>
+    
+        </div>
+    </section>
+    
+    <!-- Monthly Sales Chart -->
+    <section class="pb-5">
+        <div class="container">
+            <div class="card shadow rounded-4">
+                <div class="card-header fw-bold">
+                    Monthly Sales
+                </div>
+    
+                <div class="card-body">
+                    <canvas id="salesChart" height="120"></canvas>
+                </div>
+    
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

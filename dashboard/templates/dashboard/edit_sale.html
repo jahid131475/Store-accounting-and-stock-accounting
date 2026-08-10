@@ -1,0 +1,229 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Stock Management - Edit Sale Invoice #{{ sale.id }}{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-warning text-dark py-3">
+                <h3 class="mb-0 fw-bold"><i class="fa-solid fa-pen-to-square me-2"></i>Edit Sale Invoice #{{ sale.id }}</h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="post" id="sales-form">
+                    {% csrf_token %}
+
+                    <!-- Buyer Select -->
+                    <div class="row mb-4 g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Select Buyer</label>
+                            <select name="buyer" class="form-select form-select-lg" required>
+                                <option value="">-- Select Buyer --</option>
+                                {% for buyer in buyers %}
+                                    <option value="{{ buyer.id }}" {% if buyer.id == sale.buyer.id %}selected{% endif %}>
+                                        {{ buyer.name }} ({{ buyer.shop_name }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Products Table -->
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered align-middle text-center" id="sales-items-table">
+                            <thead class="table-warning text-dark">
+                                <tr>
+                                    <th style="width: 40%;">Product</th>
+                                    <th style="width: 15%;">Quantity</th>
+                                    <th style="width: 20%;">Price (৳)</th>
+                                    <th style="width: 15%;">Total (৳)</th>
+                                    <th style="width: 10%;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-items-body">
+                                {% for item in sale.items.all %}
+                                <tr id="row-existing-{{ item.id }}">
+                                    <td>
+                                        <select name="product_id[]" class="form-select product-select" required>
+                                            <option value="">-- Select Product --</option>
+                                            {% for product in products %}
+                                                <option value="{{ product.id }}" data-price="{{ product.sale_price }}" data-stock="{{ product.stock_qty }}" {% if product.id == item.product.id %}selected{% endif %}>
+                                                    {{ product.name }} (Available: {{ product.stock_qty }} {{ product.category }})
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="number" name="quantity[]" class="form-control quantity-input" min="1" value="{{ item.quantity }}" required>
+                                    </td>
+                                    <td>
+                                        <input type="number" name="price[]" class="form-control price-input" step="0.01" min="0" value="{{ item.price }}" required>
+                                    </td>
+                                    <td class="row-total fw-bold text-dark">৳ {{ item.total_amount }}</td>
+                                    <td>
+                                        <button type="button" class="btn btn-danger btn-sm remove-row-btn" data-row-id="row-existing-{{ item.id }}">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Actions and Totals -->
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-4">
+                        <button type="button" class="btn btn-secondary fw-bold" id="add-product-btn">
+                            ➕ Add Another Product
+                        </button>
+                        
+                        <div class="card p-4 border-0 bg-light rounded-3 shadow-sm" style="min-width: 300px;">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-semibold text-muted">Grand Total:</span>
+                                <span class="fw-bold text-dark fs-5" id="grand-total-display">৳ {{ sale.total_amount }}</span>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-muted">Paid Amount (৳)</label>
+                                <input type="number" name="paid" id="paid-input" class="form-control form-control-lg fw-bold text-success" step="0.01" min="0" value="{{ sale.paid }}">
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-semibold text-muted">Due Amount:</span>
+                                <span class="fw-bold text-danger fs-5" id="due-total-display">৳ {{ sale.due_amount }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a href="{% url 'sales_list' %}" class="btn btn-secondary px-4">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-warning btn-lg px-5 shadow-sm fw-bold text-dark">
+                            💾 Update Invoice
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const itemsBody = document.getElementById("sales-items-body");
+        const addProductBtn = document.getElementById("add-product-btn");
+        const grandTotalDisplay = document.getElementById("grand-total-display");
+        const dueTotalDisplay = document.getElementById("due-total-display");
+        const paidInput = document.getElementById("paid-input");
+
+        const productOptions = `
+            <option value="">-- Select Product --</option>
+            {% for product in products %}
+                <option value="{{ product.id }}" data-price="{{ product.sale_price }}" data-stock="{{ product.stock_qty }}">
+                    {{ product.name }} (Available: {{ product.stock_qty }} {{ product.category }})
+                </option>
+            {% endfor %}
+        `;
+
+        function calculateInvoice() {
+            let grandTotal = 0;
+            const rows = itemsBody.querySelectorAll("tr");
+            
+            rows.forEach(row => {
+                const qtyInput = row.querySelector(".quantity-input");
+                const priceInput = row.querySelector(".price-input");
+                const rowTotalDisplay = row.querySelector(".row-total");
+                
+                const qty = parseInt(qtyInput.value) || 0;
+                const price = parseFloat(priceInput.value) || 0;
+                const total = qty * price;
+                
+                rowTotalDisplay.textContent = "৳ " + total.toFixed(2);
+                grandTotal += total;
+            });
+
+            grandTotalDisplay.textContent = "৳ " + grandTotal.toFixed(2);
+            
+            const paid = parseFloat(paidInput.value) || 0;
+            const due = grandTotal - paid;
+            dueTotalDisplay.textContent = "৳ " + due.toFixed(2);
+        }
+
+        // Calculate initially
+        calculateInvoice();
+
+        itemsBody.addEventListener("change", function (e) {
+            if (e.target.classList.contains("product-select")) {
+                const selectedOption = e.target.options[e.target.selectedIndex];
+                const priceInput = e.target.closest("tr").querySelector(".price-input");
+                const defaultPrice = selectedOption.getAttribute("data-price") || 0;
+                priceInput.value = defaultPrice;
+                calculateInvoice();
+            }
+        });
+
+        itemsBody.addEventListener("input", function (e) {
+            if (e.target.classList.contains("quantity-input") || e.target.classList.contains("price-input")) {
+                calculateInvoice();
+            }
+        });
+
+        paidInput.addEventListener("input", calculateInvoice);
+
+        addProductBtn.addEventListener("click", function () {
+            const rowId = Date.now();
+            const newRowHtml = `
+                <tr id="row-${rowId}">
+                    <td>
+                        <select name="product_id[]" class="form-select product-select" required>
+                            ${productOptions}
+                        </select>
+                    </td>
+                    <td>
+                        <input type="number" name="quantity[]" class="form-control quantity-input" min="1" value="1" required>
+                    </td>
+                    <td>
+                        <input type="number" name="price[]" class="form-control price-input" step="0.01" min="0" placeholder="0" required>
+                    </td>
+                    <td class="row-total fw-bold text-dark">৳ 0.00</td>
+                    <td>
+                        <button type="button" class="btn btn-danger btn-sm remove-row-btn" data-row-id="row-${rowId}">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+            itemsBody.insertAdjacentHTML("beforeend", newRowHtml);
+            toggleRemoveButtons();
+        });
+
+        itemsBody.addEventListener("click", function (e) {
+            const removeBtn = e.target.closest(".remove-row-btn");
+            if (removeBtn) {
+                const rowId = removeBtn.getAttribute("data-row-id");
+                if (rowId) {
+                    const rowElem = document.getElementById(rowId);
+                    if (rowElem) {
+                        rowElem.remove();
+                        calculateInvoice();
+                        toggleRemoveButtons();
+                    }
+                }
+            }
+        });
+
+        function toggleRemoveButtons() {
+            const rows = itemsBody.querySelectorAll("tr");
+            if (rows.length === 1) {
+                rows[0].querySelector(".remove-row-btn").setAttribute("disabled", "true");
+            } else {
+                rows.forEach(row => {
+                    row.querySelector(".remove-row-btn").removeAttribute("disabled");
+                });
+            }
+        }
+    });
+</script>
+{% endblock %}

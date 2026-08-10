@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Stok</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="index.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="slient.html">Buyers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sale.html">Sales</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Purchase.html">Stork</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="month.html">monthly report</a>
+                    </li>
+
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- =========================
+            Monthly Report
+    ========================= -->
+    
+    <section class="py-5">
+        <div class="container">
+    
+            <!-- Header -->
+            <div class="card shadow-lg border-0 rounded-4 mb-4">
+                <div class="card-header bg-primary text-white py-3">
+                    <h3 class="mb-0">📅 Monthly Report</h3>
+                </div>
+    
+                <div class="card-body">
+    
+                    <div class="row g-3 align-items-end">
+    
+                        <div class="col-lg-4 col-md-6">
+                            <label class="form-label fw-semibold">
+                                Select Month
+                            </label>
+    
+                            <input type="month" class="form-control">
+                        </div>
+    
+                        <div class="col-lg-2 col-md-6">
+                            <button class="btn btn-primary w-100">
+                                View Report
+                            </button>
+                        </div>
+    
+                    </div>
+    
+                </div>
+            </div>
+    
+    
+    
+            <!-- Summary Cards -->
+    
+            <div class="row g-4 mb-4">
+    
+                <div class="col-lg-3 col-md-6">
+    
+                    <div class="card bg-success text-white shadow border-0">
+    
+                        <div class="card-body text-center">
+    
+                            <h2>৳ 2,50,000</h2>
+                            <p class="mb-0">Total Sales</p>
+    
+                        </div>
+    
+                    </div>
+    
+                </div>
+    
+                <div class="col-lg-3 col-md-6">
+    
+                    <div class="card bg-primary text-white shadow border-0">
+    
+                        <div class="card-body text-center">
+    
+                            <h2>৳ 2,00,000</h2>
+                            <p class="mb-0">Total Deposit</p>
+    
+                        </div>
+    
+                    </div>
+    
+                </div>
+    
+                <div class="col-lg-3 col-md-6">
+    
+                    <div class="card bg-danger text-white shadow border-0">
+    
+                        <div class="card-body text-center">
+    
+                            <h2>৳ 50,000</h2>
+                            <p class="mb-0">Total Due</p>
+    
+                        </div>
+    
+                    </div>
+    
+                </div>
+    
+                <div class="col-lg-3 col-md-6">
+    
+                    <div class="card bg-warning shadow border-0">
+    
+                        <div class="card-body text-center">
+    
+                            <h2>150</h2>
+                            <p class="mb-0">Products Sold</p>
+    
+                        </div>
+    
+                    </div>
+    
+                </div>
+    
+            </div>
+    
+    
+    
+            <!-- Monthly Table -->
+    
+            <div class="card shadow-lg border-0 rounded-4">
+    
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+    
+                    <h4 class="mb-0">
+                        Monthly Sales Report
+                    </h4>
+    
+                    <button class="btn btn-success">
+                        Export PDF
+                    </button>
+    
+                </div>
+    
+                <div class="card-body">
+    
+                    <div class="table-responsive">
+    
+                        <table class="table table-hover align-middle text-center">
+    
+                            <thead class="table-primary">
+    
+                                <tr>
+    
+                                    <th>Date</th>
+                                    <th>Buyer</th>
+                                    <th>Product</th>
+                                    <th>Qty</th>
+                                    <th>Total</th>
+                                    <th>Deposit</th>
+                                    <th>Due</th>
+    
+                                </tr>
+    
+                            </thead>
+    
+                            <tbody>
+    
+                                <tr>
+    
+                                    <td>01-07-2026</td>
+                                    <td>Rahim Store</td>
+                                    <td>Rice</td>
+                                    <td>20</td>
+                                    <td>৳2000</td>
+                                    <td>৳1500</td>
+                                    <td class="text-danger fw-bold">
+                                        ৳500
+                                    </td>
+    
+                                </tr>
+    
+                                <tr>
+    
+                                    <td>03-07-2026</td>
+                                    <td>Karim Traders</td>
+                                    <td>Oil</td>
+                                    <td>10</td>
+                                    <td>৳2500</td>
+                                    <td>৳2500</td>
+                                    <td class="text-success fw-bold">
+                                        ৳0
+                                    </td>
+    
+                                </tr>
+    
+                                <tr>
+    
+                                    <td>07-07-2026</td>
+                                    <td>Hasan Store</td>
+                                    <td>Sugar</td>
+                                    <td>15</td>
+                                    <td>৳1800</td>
+                                    <td>৳1000</td>
+                                    <td class="text-danger fw-bold">
+                                        ৳800
+                                    </td>
+    
+                                </tr>
+    
+                            </tbody>
+    
+                        </table>
+    
+                    </div>
+    
+                </div>
+    
+            </div>
+    
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

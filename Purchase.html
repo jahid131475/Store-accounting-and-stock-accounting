@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Stok</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="index.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="slient.html">Buyers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sale.html">Sales</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="Purchase.html">Stok report</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="month.html">monthly report</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+
+
+<!-- =========================
+        Add Product
+========================= -->
+
+<section class="py-5">
+    <div class="container">
+
+        <div class="card shadow-lg border-0 rounded-4">
+
+            <div class="card-header bg-primary text-white py-3">
+                <h3 class="mb-0">📦 Add New Product</h3>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row g-4">
+
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label fw-semibold">Product Name</label>
+                        <input type="text" class="form-control" placeholder="Enter product name">
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label fw-semibold">Category</label>
+                        <select class="form-select">
+                            <option>Select Category</option>
+                            <option>Food</option>
+                            <option>Drinks</option>
+                            <option>Electronics</option>
+                            <option>Cosmetics</option>
+                        </select>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label fw-semibold">Purchase Price</label>
+                        <input type="number" class="form-control" placeholder="0">
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label fw-semibold">Sale Price</label>
+                        <input type="number" class="form-control" placeholder="0">
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label fw-semibold">Stock Qty</label>
+                        <input type="number" class="form-control" placeholder="0">
+                    </div>
+
+                </div>
+
+                <div class="text-end mt-4">
+
+                    <button class="btn btn-primary px-5">
+                        ➕ Save Product
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+<!-- =========================
+        Product List
+========================= -->
+
+<section class="pb-5">
+
+    <div class="container">
+
+        <div class="card shadow-lg border-0 rounded-4">
+
+            <div class="card-header bg-dark text-white">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                    <h3 class="mb-0">
+                        📋 Stock Report
+                    </h3>
+
+                    <div class="d-flex">
+
+                        <input class="form-control me-2" placeholder="Search Product">
+
+                        <button class="btn btn-primary">
+                            Search
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle text-center">
+
+                        <thead class="table-primary">
+
+                            <tr>
+
+                                <th>#</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Purchase</th>
+                                <th>Sale</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>1</td>
+                                <td>Rice</td>
+                                <td>Food</td>
+                                <td>৳70</td>
+                                <td>৳80</td>
+                                <td>120</td>
+
+                                <td>
+                                    <span class="badge bg-success">
+                                        In Stock
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <button class="btn btn-warning btn-sm">
+                                        Edit
+                                    </button>
+
+                                    <button class="btn btn-danger btn-sm">
+                                        Delete
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>2</td>
+                                <td>Sugar</td>
+                                <td>Food</td>
+                                <td>৳90</td>
+                                <td>৳100</td>
+                                <td>8</td>
+
+                                <td>
+                                    <span class="badge bg-danger">
+                                        Low Stock
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <button class="btn btn-warning btn-sm">
+                                        Edit
+                                    </button>
+
+                                    <button class="btn btn-danger btn-sm">
+                                        Delete
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

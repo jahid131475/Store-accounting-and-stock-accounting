@@ -1,0 +1,258 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block title %}Stock Management - Dashboard{% endblock %}
+
+{% block extra_head %}
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<!-- Welcome Section -->
+<section class="py-4">
+    <div class="container">
+        <div class="card border-0 shadow-lg rounded-4 text-white"
+            style="background: linear-gradient(135deg, #0d6efd, #6610f2);">
+            <div class="card-body p-5">
+                <h2 class="fw-bold">📊 Stock Management Dashboard</h2>
+                <p class="mb-0">Welcome Back, Admin 👋</p>
+                <small>Manage your shop, products and sales easily.</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Cards -->
+<section class="pb-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="card stat-card card-sales p-4">
+                    <h3 class="stat-value">৳ {{ total_sales }}</h3>
+                    <p class="stat-label">Total Sales</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card stat-card card-income p-4">
+                    <h3 class="stat-value">৳ {{ total_income }}</h3>
+                    <p class="stat-label">Total Income</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card stat-card card-remaining p-4">
+                    <h3 class="stat-value">৳ {{ remaining_due }}</h3>
+                    <p class="stat-label">Remaining Due</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card stat-card card-shopkeepers p-4">
+                    <h3 class="stat-value">{{ buyer_count }}</h3>
+                    <p class="stat-label">Total Buyers</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card stat-card card-stock p-4">
+                    <h3 class="stat-value">{{ total_stock }}</h3>
+                    <p class="stat-label">Total Stock Items</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card stat-card bg-warning text-dark p-4">
+                    <h3 class="stat-value text-dark">{{ today_sales_count }}</h3>
+                    <p class="stat-label text-dark">Today's Transactions</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card stat-card bg-danger p-4">
+                    <h3 class="stat-value">৳ {{ total_expense }}</h3>
+                    <p class="stat-label">Stock Asset Value</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card stat-card bg-success p-4">
+                    <h3 class="stat-value">৳ {{ net_profit }}</h3>
+                    <p class="stat-label">Estimated Profit</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Actions -->
+<section class="pb-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3">
+                <a href="{% url 'stock_report' %}" class="btn btn-primary w-100 py-3 fw-bold shadow-sm">
+                    ➕ Add Product
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a href="{% url 'sales_list' %}" class="btn btn-success w-100 py-3 fw-bold shadow-sm">
+                    🛒 New Sale
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a href="{% url 'buyers_list' %}" class="btn btn-warning w-100 py-3 fw-bold text-dark shadow-sm">
+                    👤 Add Buyer
+                </a>
+            </div>
+
+            <div class="col-md-3">
+                <a href="{% url 'stock_report' %}" class="btn btn-dark w-100 py-3 fw-bold shadow-sm">
+                    📄 Stock Report
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Sales + Low Stock -->
+<section class="pb-5">
+    <div class="container">
+        <div class="row">
+            <!-- Recent Sales -->
+            <div class="col-lg-8 mb-4">
+                <div class="card shadow-sm rounded-4 border-0">
+                    <div class="card-header bg-dark text-white fw-bold py-3">
+                        <i class="fa-solid fa-list-check me-2"></i>Recent Sales Transactions
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle text-center">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Buyer</th>
+                                    <th>Products</th>
+                                    <th>Qty</th>
+                                    <th>Total Amount</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for sale in recent_sales %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ sale.buyer.name }}</td>
+                                    <td>
+                                        {% for item in sale.items.all %}
+                                            {{ item.product.name }} ({{ item.quantity }}){% if not forloop.last %}, {% endif %}
+                                        {% endfor %}
+                                    </td>
+                                    <td>{{ sale.total_quantity }}</td>
+                                    <td>৳ {{ sale.total_amount }}</td>
+                                    <td>{{ sale.date|date:"d-m-Y" }}</td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-muted py-4">No recent sales transactions recorded.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Low Stock -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm rounded-4 border-0">
+                    <div class="card-header bg-danger text-white fw-bold py-3">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>Low Stock Alerts
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        {% for product in low_stock_items %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                            <div>
+                                <span class="fw-semibold">{{ product.name }}</span>
+                                <br><small class="text-muted">{{ product.category }}</small>
+                            </div>
+                            <span class="badge {% if product.stock_qty <= 5 %}bg-danger{% else %}bg-warning text-dark{% endif %} rounded-pill px-3 py-2">
+                                {{ product.stock_qty }} left
+                            </span>
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item text-muted py-4 text-center">All products are healthy in stock!</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Monthly Sales Chart -->
+<section class="pb-5">
+    <div class="container">
+        <div class="card shadow rounded-4 border-0">
+            <div class="card-header bg-primary text-white fw-bold py-3">
+                <i class="fa-solid fa-chart-area me-2"></i>Monthly Sales Revenue Chart
+            </div>
+            <div class="card-body p-4">
+                <canvas id="salesChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const ctx = document.getElementById('salesChart');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: {{ chart_labels|safe }},
+                    datasets: [{
+                        label: 'Sales Revenue (৳)',
+                        data: {{ chart_values|safe }},
+                        borderColor: '#0d6efd',
+                        backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                        tension: 0.35,
+                        fill: true,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#6610f2',
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: {
+                                font: {
+                                    family: "'Poppins', sans-serif",
+                                    size: 13
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '৳ ' + value;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

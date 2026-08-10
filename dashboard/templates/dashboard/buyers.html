@@ -1,0 +1,140 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Stock Management - Buyers{% endblock %}
+
+{% block content %}
+<!-- Add Buyer Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-primary text-white py-3">
+                <h3 class="mb-0">
+                    <i class="fa-solid fa-user-plus me-2"></i>Add New Buyer
+                </h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if form.errors %}
+                    <div class="alert alert-danger rounded-3">
+                        Please correct the errors below.
+                    </div>
+                    {% endif %}
+
+                    <div class="row g-4">
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label fw-semibold">Buyer Name</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                            <div class="text-danger small mt-1">{{ form.name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label fw-semibold">Shop Name</label>
+                            {{ form.shop_name }}
+                            {% if form.shop_name.errors %}
+                            <div class="text-danger small mt-1">{{ form.shop_name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label fw-semibold">Address</label>
+                            {{ form.address }}
+                            {% if form.address.errors %}
+                            <div class="text-danger small mt-1">{{ form.address.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label fw-semibold">Phone Number</label>
+                            {{ form.phone_number }}
+                            {% if form.phone_number.errors %}
+                            <div class="text-danger small mt-1">{{ form.phone_number.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="text-end mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg px-5 shadow-sm">
+                            ➕ Save Buyer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Buyer List Section -->
+<section class="pb-5">
+    <div class="container">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-dark text-white py-3">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h3 class="mb-0">
+                        <i class="fa-solid fa-users-line me-2"></i>Buyer List
+                    </h3>
+                    <form class="d-flex" method="get" action="{% url 'buyers_list' %}">
+                        <input type="text" name="search" class="form-control me-2" placeholder="Search Buyer/Shop..." value="{{ search_query }}">
+                        <button type="submit" class="btn btn-primary">
+                            Search
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle text-center mb-0">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>#</th>
+                                <th>Buyer</th>
+                                <th>Shop</th>
+                                <th>Address</th>
+                                <th>Phone</th>
+                                <th>Total Sales</th>
+                                <th>Deposit</th>
+                                <th>Remaining Due</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for buyer in buyers %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td class="fw-bold">{{ buyer.name }}</td>
+                                <td>{{ buyer.shop_name }}</td>
+                                <td>{{ buyer.address }}</td>
+                                <td>{{ buyer.phone_number }}</td>
+                                <td>৳ {{ buyer.total_sales }}</td>
+                                <td>৳ {{ buyer.total_deposit }}</td>
+                                <td class="{% if buyer.remaining_due > 0 %}text-danger fw-bold{% else %}text-success fw-bold{% endif %}">
+                                    ৳ {{ buyer.remaining_due }}
+                                </td>
+                                <td>
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="{% url 'buyer_edit' buyer.id %}" class="btn btn-warning btn-sm px-3 text-dark">
+                                            <i class="fa-solid fa-pen-to-square me-1"></i>Edit
+                                        </a>
+                                        <a href="{% url 'buyer_delete' buyer.id %}" class="btn btn-danger btn-sm px-3" onclick="return confirm('Are you sure you want to delete {{ buyer.name }}? This will delete all their sales history.');">
+                                            <i class="fa-solid fa-trash me-1"></i>Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="9" class="text-muted py-4 text-center">No buyers found matching your search.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

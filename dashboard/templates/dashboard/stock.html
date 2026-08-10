@@ -1,0 +1,202 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Stock Management - Stock & Categories{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            
+            <!-- Add Product Form -->
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-0 rounded-4 h-100">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h3 class="mb-0"><i class="fa-solid fa-box-open me-2"></i>Add New Product</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            {% if form.errors %}
+                            <div class="alert alert-danger rounded-3">
+                                Please correct the errors below.
+                            </div>
+                            {% endif %}
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Product Name</label>
+                                    {{ form.name }}
+                                    {% if form.name.errors %}
+                                    <div class="text-danger small mt-1">{{ form.name.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Category</label>
+                                    {{ form.category }}
+                                    {% if form.category.errors %}
+                                    <div class="text-danger small mt-1">{{ form.category.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-semibold">Purchase Price (৳)</label>
+                                    {{ form.purchase_price }}
+                                    {% if form.purchase_price.errors %}
+                                    <div class="text-danger small mt-1">{{ form.purchase_price.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-semibold">Sale Price (৳)</label>
+                                    {{ form.sale_price }}
+                                    {% if form.sale_price.errors %}
+                                    <div class="text-danger small mt-1">{{ form.sale_price.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-semibold">Stock Qty</label>
+                                    {{ form.stock_qty }}
+                                    {% if form.stock_qty.errors %}
+                                    <div class="text-danger small mt-1">{{ form.stock_qty.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="text-end mt-4">
+                                <button type="submit" class="btn btn-primary px-5 shadow-sm fw-bold">
+                                    ➕ Save Product
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Category Form -->
+            <div class="col-lg-4">
+                <div class="card shadow-lg border-0 rounded-4 h-100">
+                    <div class="card-header bg-dark text-white py-3">
+                        <h3 class="mb-0"><i class="fa-solid fa-tags me-2"></i>Categories</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="post" class="mb-4">
+                            {% csrf_token %}
+                            <input type="hidden" name="add_category" value="1">
+                            <label class="form-label fw-semibold">Add New Category</label>
+                            <div class="input-group">
+                                {{ category_form.name }}
+                                <button type="submit" class="btn btn-primary fw-bold px-3">
+                                    ➕ Save
+                                </button>
+                            </div>
+                        </form>
+
+                        <hr>
+                        <h6 class="fw-bold mb-3 text-muted">Created Categories:</h6>
+                        <ul class="list-group list-group-flush border-top">
+                            {% for cat in categories %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center py-2 px-1">
+                                <span class="fw-semibold"><i class="fa-solid fa-tag me-2 text-primary"></i>{{ cat.name }}</span>
+                                <a href="{% url 'category_delete' cat.id %}" class="btn btn-outline-danger btn-sm border-0" title="Delete Category" onclick="return confirm('Are you sure you want to delete category {{ cat.name }}?');">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </a>
+                            </li>
+                            {% empty %}
+                            <li class="list-group-item text-muted py-3 px-0 small text-center">No categories created yet. Add one above!</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Product List / Stock Report -->
+<section class="pb-5">
+    <div class="container">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-dark text-white py-3">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h3 class="mb-0">
+                        <i class="fa-solid fa-boxes-stacked me-2"></i>Stock Report
+                    </h3>
+                    <form class="d-flex" method="get" action="{% url 'stock_report' %}">
+                        <input type="text" name="search" class="form-control me-2" placeholder="Search Product/Category..." value="{{ search_query }}">
+                        <button type="submit" class="btn btn-primary">
+                            Search
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle text-center mb-0">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>#</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Purchase Price</th>
+                                <th>Sale Price</th>
+                                <th>Stock Qty</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in products %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td class="fw-bold">{{ product.name }}</td>
+                                <td>
+                                    {% if product.category %}
+                                        <span class="badge bg-light text-dark border">{{ product.category.name }}</span>
+                                    {% else %}
+                                        <span class="text-muted">Uncategorized</span>
+                                    {% if product.category %}{% endif %}
+                                    {% endif %}
+                                </td>
+                                <td>৳ {{ product.purchase_price }}</td>
+                                <td>৳ {{ product.sale_price }}</td>
+                                <td>{{ product.stock_qty }}</td>
+                                <td>
+                                    {% if product.is_low_stock %}
+                                    <span class="badge bg-danger rounded-pill px-3 py-2">
+                                        Low Stock
+                                    </span>
+                                    {% else %}
+                                    <span class="badge bg-success rounded-pill px-3 py-2">
+                                        In Stock
+                                    </span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="{% url 'product_edit' product.id %}" class="btn btn-warning btn-sm px-3 text-dark">
+                                            <i class="fa-solid fa-pen-to-square me-1"></i>Edit
+                                        </a>
+                                        <a href="{% url 'product_delete' product.id %}" class="btn btn-danger btn-sm px-3" onclick="return confirm('Are you sure you want to delete {{ product.name }}? This will delete all its sales history.');">
+                                            <i class="fa-solid fa-trash me-1"></i>Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="8" class="text-muted py-4 text-center">No products found matching your search.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

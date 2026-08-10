@@ -1,0 +1,157 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Stock Management - Monthly Report ({{ month_name_str }}){% endblock %}
+
+{% block content %}
+<!-- Print optimization style rules -->
+<style>
+    @media print {
+        .navbar, .btn-primary, .btn-success, .no-print, form, header, .card-header, .alert {
+            display: none !important;
+        }
+        body, .container, .card, .card-body, section {
+            padding: 0 !important;
+            margin: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+        .table-responsive {
+            overflow: visible !important;
+        }
+        table {
+            width: 100% !important;
+            border-collapse: collapse !important;
+        }
+        th, td {
+            border: 1px solid #dee2e6 !important;
+            padding: 10px 8px !important;
+            white-space: nowrap !important;
+        }
+        @page {
+            size: A4 portrait;
+            margin: 1.5cm;
+        }
+    }
+</style>
+
+<section class="py-5">
+    <div class="container">
+        
+        <!-- Header / Month Selector -->
+        <div class="card shadow-lg border-0 rounded-4 mb-4 no-print">
+            <div class="card-header bg-primary text-white py-3">
+                <h3 class="mb-0"><i class="fa-solid fa-calendar-check me-2"></i>Monthly Report Filter</h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="get" action="{% url 'monthly_report' %}" class="row g-3 align-items-end">
+                    <div class="col-lg-4 col-md-6">
+                        <label class="form-label fw-semibold">Select Month</label>
+                        <input type="month" name="month" class="form-control form-control-lg" value="{{ selected_month }}">
+                    </div>
+                    <div class="col-lg-2 col-md-6">
+                        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">
+                            View Report
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="row g-4 mb-4 no-print">
+            <div class="col-lg-3 col-md-6">
+                <div class="card bg-success text-white shadow border-0 py-3">
+                    <div class="card-body text-center">
+                        <h2 class="fw-bold">৳ {{ total_sales }}</h2>
+                        <p class="mb-0 text-white-50">Total Sales</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card bg-primary text-white shadow border-0 py-3">
+                    <div class="card-body text-center">
+                        <h2 class="fw-bold">৳ {{ total_deposit }}</h2>
+                        <p class="mb-0 text-white-50">Total Deposit</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card bg-danger text-white shadow border-0 py-3">
+                    <div class="card-body text-center">
+                        <h2 class="fw-bold">৳ {{ total_due }}</h2>
+                        <p class="mb-0 text-white-50">Total Due</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card bg-warning text-dark shadow border-0 py-3">
+                    <div class="card-body text-center">
+                        <h2 class="fw-bold">{{ total_qty_sold }}</h2>
+                        <p class="mb-0 text-dark-50">Products Sold</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Table -->
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+                <h4 class="mb-0">
+                    <i class="fa-solid fa-list-ol me-2"></i>Sales Report for {{ month_name_str }}
+                </h4>
+                <button onclick="window.print();" class="btn btn-success fw-bold no-print shadow-sm">
+                    <i class="fa-solid fa-file-pdf me-1"></i>Export PDF / Print
+                </button>
+            </div>
+            
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle text-center mb-0">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Date</th>
+                                <th>Buyer</th>
+                                <th>Products Sold</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                                <th>Deposit</th>
+                                <th>Due</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for sale in monthly_sales %}
+                            <tr>
+                                <td>{{ sale.date|date:"d-m-Y" }}</td>
+                                <td class="fw-bold">{{ sale.buyer.name }}</td>
+                                <td>
+                                    {% for item in sale.items.all %}
+                                        {{ item.product.name }} ({{ item.quantity }}){% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                </td>
+                                <td>{{ sale.total_quantity }}</td>
+                                <td>৳ {{ sale.total_amount }}</td>
+                                <td>৳ {{ sale.paid }}</td>
+                                <td class="{% if sale.due_amount > 0 %}text-danger fw-bold{% else %}text-success fw-bold{% endif %}">
+                                    ৳ {{ sale.due_amount }}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="7" class="text-muted py-4 text-center">No sales transactions recorded for this month.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
